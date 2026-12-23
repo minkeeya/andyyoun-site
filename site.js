@@ -25,7 +25,7 @@ $('.play[data-v]').forEach(function(p){p.addEventListener('click',function(e){if
 var f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/'+p.dataset.v+'?autoplay=1&rel=0';f.allow='autoplay; fullscreen; picture-in-picture; encrypted-media';f.allowFullscreen=true;f.referrerPolicy='strict-origin-when-cross-origin';f.title=p.getAttribute('aria-label');
 p.parentNode.classList.add('playing');p.parentNode.style.setProperty('--r','1.7778');p.replaceWith(f);f.focus()})});
 // Slideshow: films without a video fade through their stills; click for the next one
-$('.show').forEach(function(w){var L=w.dataset.s.split(' '),a=w.querySelector('img'),b=new Image(),i=0,busy=false,t,HOLD=3500,still=matchMedia('(prefers-reduced-motion:reduce)').matches,play=!still,seen=true;
+$('.show:not(.loop)').forEach(function(w){var L=w.dataset.s.split(' '),a=w.querySelector('img'),b=new Image(),i=0,busy=false,t,HOLD=3500,still=matchMedia('(prefers-reduced-motion:reduce)').matches,play=!still,seen=true;
 b.className='over';b.alt='';w.appendChild(b);var p=document.createElement('button');p.type='button';w.appendChild(p);
 function label(){p.textContent=play?'Pause':'Play'}label();
 function plan(){clearTimeout(t);if(play&&seen&&!document.hidden)t=setTimeout(next,HOLD)}
@@ -35,12 +35,23 @@ ready(b,L[i],function(){b.classList.add('in');setTimeout(function(){ready(a,L[i]
 p.addEventListener('click',function(e){e.stopPropagation();play=!play;label();plan()});w.addEventListener('click',next);
 document.addEventListener('visibilitychange',plan);
 if('IntersectionObserver' in window)new IntersectionObserver(function(x){seen=x[x.length-1].isIntersecting;plan()}).observe(w);plan()});
+// Looping clips in the grid: each plays only while it is on screen
+var gv=$('.stills video'),halt=matchMedia('(prefers-reduced-motion:reduce)').matches||!!(navigator.connection&&navigator.connection.saveData);
+function clips(){gv.forEach(function(v){if(!halt&&v.on&&!document.querySelector('dialog[open]')){if(!v.src)v.src=v.dataset.src;var q=v.play();if(q)q.catch(function(){})}else v.pause()})}
+if(gv.length){if('IntersectionObserver' in window){var io=new IntersectionObserver(function(x){x.forEach(function(y){y.target.on=y.isIntersecting});clips()},{threshold:.15});gv.forEach(function(v){io.observe(v)})}else{gv.forEach(function(v){v.on=true});clips()}
+document.addEventListener('visibilitychange',function(){if(!document.hidden)clips()})}
+// Looping clip at the top of a film page: click to pause or play
+$('.loop').forEach(function(w){var v=w.querySelector('video'),p=document.createElement('button');p.type='button';w.appendChild(p);
+function label(){p.textContent=v.paused?'Play':'Pause'}v.addEventListener('play',label);v.addEventListener('pause',label);label();
+if(matchMedia('(prefers-reduced-motion:reduce)').matches){v.autoplay=false;v.pause()}
+w.addEventListener('click',function(){halt=!v.paused;if(v.paused)v.play();else v.pause();clips()})});
 // Stills: full-screen viewer
 var d=document.querySelector('dialog');if(d){var S=$('.stills button'),im=d.querySelector('img'),n=0;
-function show(k){n=(k+S.length)%S.length;im.src=S[n].dataset.big;im.alt=S[n].querySelector('img').alt}
-S.forEach(function(b,k){b.addEventListener('click',function(){show(k);d.showModal()})});
+var vd=document.createElement('video');vd.muted=vd.loop=vd.playsInline=true;vd.hidden=true;im.after(vd);vd.addEventListener('click',function(){d.close()});
+function show(k){n=(k+S.length)%S.length;var u=S[n].dataset.big,m=u.indexOf('.mp4')>0;im.hidden=m;vd.hidden=!m;if(m){vd.poster=S[n].querySelector('video').poster;vd.src=u;vd.play().catch(function(){})}else{vd.pause();im.src=u;im.alt=S[n].querySelector('img').alt}}
+S.forEach(function(b,k){b.addEventListener('click',function(){show(k);d.showModal();clips()})});
 im.addEventListener('click',function(){d.close()});d.querySelector('.x').addEventListener('click',function(){d.close()});
 d.querySelector('.pv').addEventListener('click',function(){show(n-1)});d.querySelector('.nx').addEventListener('click',function(){show(n+1)});
 d.addEventListener('keydown',function(e){if(e.key==='ArrowLeft')show(n-1);if(e.key==='ArrowRight')show(n+1)});
-d.addEventListener('close',function(){S[n].focus({preventScroll:true});S[n].scrollIntoView({block:'nearest'})})}
+d.addEventListener('close',function(){vd.pause();setTimeout(clips);S[n].focus({preventScroll:true});S[n].scrollIntoView({block:'nearest'})})}
 })();
