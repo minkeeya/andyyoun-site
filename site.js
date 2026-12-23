@@ -1,10 +1,22 @@
 (function(){
 var $=function(s){return Array.prototype.slice.call(document.querySelectorAll(s))};
-// Home: hovering a title shows its still
-var list=$('.list a'),stage=$('.stage a');
-list.forEach(function(a,i){function on(){list.forEach(function(x,k){x.classList.toggle('on',k===i);stage[k].classList.toggle('on',k===i)})}
-var hov=matchMedia('(hover:hover)');a.addEventListener('mouseenter',function(){if(hov.matches)on()});a.addEventListener('focus',function(){if(hov.matches)on()});
-a.addEventListener('click',function(e){if(matchMedia('(hover:none)').matches&&!a.classList.contains('on')){e.preventDefault();on()}})});
+// Home: one film fills the window; hover, scroll, swipe or the arrow keys slide to the next. Only the film on screen plays.
+var list=$('.list a'),strip=document.querySelector('.strip');
+if(strip){var fr=$('.strip a'),cur=0,hov=matchMedia('(hover:hover)'),calm=matchMedia('(prefers-reduced-motion:reduce)').matches||(navigator.connection&&navigator.connection.saveData);
+var play=function(){fr.forEach(function(a,k){var v=a.querySelector('video');if(!v)return;
+if(k===cur&&!calm){if(!v.src){v.muted=true;v.addEventListener('playing',function(){v.classList.add('in')});v.src=innerWidth>760?v.dataset.src:v.dataset.small}var q=v.play();if(q)q.catch(function(){})}
+else setTimeout(function(){if(k!==cur)v.pause()},800)})};
+var go=function(i){i=Math.max(0,Math.min(fr.length-1,i));if(i===cur)return;cur=i;strip.style.transform='translateY('+-i*100+'%)';
+list.forEach(function(x,k){x.classList.toggle('on',k===i)});fr.forEach(function(x,k){x.classList.toggle('on',k===i)});play()};
+list.forEach(function(a,i){a.addEventListener('mouseenter',function(){if(hov.matches)go(i)});a.addEventListener('focus',function(){if(hov.matches)go(i)});
+a.addEventListener('click',function(e){if(!hov.matches&&i!==cur){e.preventDefault();go(i)}})});
+var lock=0,rest;addEventListener('wheel',function(e){if(e.ctrlKey||document.documentElement.scrollHeight>innerHeight+1)return;e.preventDefault();var t=Date.now();clearTimeout(rest);rest=setTimeout(function(){lock=0},160);
+if(Math.abs(e.deltaY)<6||t<lock)return;lock=t+900;go(cur+(e.deltaY>0?1:-1))},{passive:false});
+addEventListener('keydown',function(e){var d={ArrowDown:1,ArrowRight:1,ArrowUp:-1,ArrowLeft:-1}[e.key];if(d&&!e.altKey&&!e.metaKey&&!e.ctrlKey){e.preventDefault();go(cur+d)}});
+var sx,sy,st=document.querySelector('.stage'),moved=false;st.addEventListener('touchstart',function(e){sx=e.touches[0].clientX;sy=e.touches[0].clientY;moved=false},{passive:true});
+st.addEventListener('touchend',function(e){var x=e.changedTouches[0].clientX-sx,y=e.changedTouches[0].clientY-sy,d=Math.abs(x)>Math.abs(y)?x:y;if(Math.abs(d)>36){moved=true;go(cur+(d<0?1:-1))}});
+st.addEventListener('click',function(e){if(moved){e.preventDefault();moved=false}});
+addEventListener('pageshow',play);document.addEventListener('visibilitychange',function(){if(!document.hidden)play()})}
 // Work: filters
 var fb=$('.filt button');fb.forEach(function(b){b.addEventListener('click',function(){fb.forEach(function(x){x.setAttribute('aria-pressed',x===b)});
 $('.grid a').forEach(function(a){a.hidden=b.dataset.f!=='All'&&a.dataset.c!==b.dataset.f})})});
