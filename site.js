@@ -31,6 +31,8 @@ $('.grid a').forEach(function(a){a.hidden=b.dataset.f!=='All'&&a.dataset.c!==b.d
 $('.play[data-v]').forEach(function(p){p.addEventListener('click',function(e){if(location.protocol==='file:')return;e.preventDefault();
 var f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/'+p.dataset.v+'?autoplay=1&rel=0';f.allow='autoplay; fullscreen; picture-in-picture; encrypted-media';f.allowFullscreen=true;f.referrerPolicy='strict-origin-when-cross-origin';f.title=p.getAttribute('aria-label');
 p.parentNode.classList.add('playing');p.parentNode.style.setProperty('--r','1.7778');p.replaceWith(f);f.focus()})});
+$('.play[data-file]').forEach(function(p){p.addEventListener('click',function(e){e.preventDefault();var v=document.createElement('video');v.className='own';v.controls=true;v.playsInline=true;v.poster=p.querySelector('img').src;v.setAttribute('aria-label',p.getAttribute('aria-label').replace('Play ',''));
+v.style.setProperty('--p',p.style.getPropertyValue('--p'));v.src=innerWidth>760?p.dataset.file:p.dataset.small;p.replaceWith(v);v.focus();var q=v.play();if(q)q.catch(function(){})})});
 // Slideshow: films without a video fade through their stills; click for the next one
 $('.show:not(.loop)').forEach(function(w){var L=w.dataset.s.split(' '),a=w.querySelector('img'),b=new Image(),i=0,busy=false,t,HOLD=3500,still=matchMedia('(prefers-reduced-motion:reduce)').matches,play=!still,seen=true;
 b.className='over';b.alt='';w.appendChild(b);var p=document.createElement('button');p.type='button';w.appendChild(p);
