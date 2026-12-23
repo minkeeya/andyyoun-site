@@ -17,6 +17,13 @@ var sx,sy,st=document.querySelector('.stage'),moved=false;st.addEventListener('t
 st.addEventListener('touchend',function(e){var x=e.changedTouches[0].clientX-sx,y=e.changedTouches[0].clientY-sy,d=Math.abs(x)>Math.abs(y)?x:y;if(Math.abs(d)>36){moved=true;go(cur+(d<0?1:-1))}});
 st.addEventListener('click',function(e){if(moved){e.preventDefault();moved=false}});
 addEventListener('pageshow',play);document.addEventListener('visibilitychange',function(){if(!document.hidden)play()})}
+// About: the get in touch form, emailed through Web3Forms (the key only allows sending to Andy)
+var gt=document.querySelector('.gt');if(gt){var td=document.querySelector('.touch'),tf=td.querySelector('form'),sb=tf.querySelector('.send'),nt=tf.querySelector('.note');
+gt.addEventListener('click',function(){nt.textContent='';td.showModal();tf.elements.name.focus()});td.querySelector('.x').addEventListener('click',function(){td.close()});
+tf.addEventListener('submit',function(e){e.preventDefault();if(sb.disabled)return;sb.disabled=true;sb.textContent='Sending';nt.textContent='';var f=tf.elements;
+fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({access_key:'4dc84f66-6f1f-4fb0-9828-f0d624eadfe0',subject:'andyyoun.com: message from '+f.name.value,from_name:'andyyoun.com',name:f.name.value,email:f.email.value,message:f.message.value,botcheck:f.botcheck.checked})})
+.then(function(r){return r.json()}).then(function(j){if(!j.success)throw 0;tf.reset();nt.textContent="Thanks, your message was sent. I'll get back to you soon."})
+.catch(function(){nt.textContent="That didn't send, and your message is still here. Try again, or message me on Instagram, @younandy."}).then(function(){sb.disabled=false;sb.textContent='Send'})})}
 // Work: filters
 var fb=$('.filt button');fb.forEach(function(b){b.addEventListener('click',function(){fb.forEach(function(x){x.setAttribute('aria-pressed',x===b)});
 $('.grid a').forEach(function(a){a.hidden=b.dataset.f!=='All'&&a.dataset.c!==b.dataset.f})})});
@@ -46,7 +53,7 @@ function label(){p.textContent=v.paused?'Play':'Pause'}v.addEventListener('play'
 if(matchMedia('(prefers-reduced-motion:reduce)').matches){v.autoplay=false;v.pause()}
 w.addEventListener('click',function(){halt=!v.paused;if(v.paused)v.play();else v.pause();clips()})});
 // Stills: full-screen viewer
-var d=document.querySelector('dialog');if(d){var S=$('.stills button'),im=d.querySelector('img'),n=0;
+var d=document.querySelector('dialog:not(.touch)');if(d){var S=$('.stills button'),im=d.querySelector('img'),n=0;
 var vd=document.createElement('video');vd.muted=vd.loop=vd.playsInline=true;vd.hidden=true;im.after(vd);vd.addEventListener('click',function(){d.close()});
 function show(k){n=(k+S.length)%S.length;var u=S[n].dataset.big,m=u.indexOf('.mp4')>0;im.hidden=m;vd.hidden=!m;if(m){vd.poster=S[n].querySelector('video').poster;vd.src=u;vd.play().catch(function(){})}else{vd.pause();im.src=u;im.alt=S[n].querySelector('img').alt}}
 S.forEach(function(b,k){b.addEventListener('click',function(){show(k);d.showModal();clips()})});

@@ -10,7 +10,7 @@
 <meta name="theme-color" content="#0b0b0b">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preload" href="fonts/lunchtype22-medium.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=5b834eb0">
+<link rel="stylesheet" href="style.css?v=a433335d">
 </head>
 <body>
 <header>
@@ -18,11 +18,18 @@
 <nav><a class="s" href="index.html">SELECTED WORKS</a><a class="s" href="work.html">WORK</a><a class="s" href="reel.html">REEL</a><a class="s" href="about.html" aria-current="page">ABOUT</a></nav>
 </header>
 <main>
-<div class="about">
+<div class="about pics">
 <h1 class="lead b">Korean-Canadian cinematographer based in Toronto. I grew up between Seoul, Vancouver and Toronto, and I aim to represent both my Korean and Canadian identities across my work.</h1>
-<div class="links s"><a href="mailto:andyyoun2@gmail.com">andyyoun2@gmail.com</a><a href="https://www.instagram.com/younandy">Instagram</a><a href="https://vimeo.com/andyyoun">Vimeo</a></div>
+<div class="me"><img src="img/about/01.webp?v=a765119c" srcset="img/about/01-s.webp?v=3ebe2116 640w, img/about/01.webp?v=a765119c 1200w" sizes="(min-width:900px) 27vw, 46vw" width="1200" height="1800" alt="Andy Youn on set, holding a cinema camera and smiling"><img src="img/about/02.webp?v=06b98923" srcset="img/about/02-s.webp?v=e0785a93 640w, img/about/02.webp?v=06b98923 824w" sizes="(min-width:900px) 27vw, 46vw" width="824" height="1236" alt="Andy Youn operating a camera on a support rig under a beam of light"></div>
+<div class="links s"><button type="button" class="gt">Get in touch</button><a class="ig" href="https://www.instagram.com/younandy" aria-label="Instagram"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a4 4 0 0 1 4 -4h10a4 4 0 0 1 4 4v10a4 4 0 0 1 -4 4h-10a4 4 0 0 1 -4 -4l0 -10"/><path d="M8.5 12a3.5 3.5 0 1 0 7 0a3.5 3.5 0 0 0 -7 0"/><path d="M17 7v.01"/></svg></a></div>
 </div>
+<dialog class="touch" aria-labelledby="gt"><form><h2 id="gt" class="b">Get in touch</h2>
+<label>Name<input name="name" autocomplete="name" required maxlength="100"></label>
+<label>Email<input name="email" type="email" autocomplete="email" required maxlength="200"></label>
+<label>Message<textarea name="message" rows="6" required maxlength="5000"></textarea></label>
+<input class="hp-x" type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true">
+<button class="send">Send</button><p class="note" role="status"></p></form><button type="button" class="x">Close</button></dialog>
 </main>
-<script src="site.js?v=e50a7d3d"></script>
+<script src="site.js?v=e99a70ef"></script>
 </body>
 </html>
