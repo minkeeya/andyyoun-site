@@ -36,7 +36,7 @@ main{flex:1;display:flex;flex-direction:column}
 .film{display:flex;flex-direction:column;gap:48px;padding:24px var(--x) 28px}
 .vid{width:min(66%,calc((100vh - 190px)*var(--r)));margin:0 auto}
 .play{position:relative;display:block;width:100%}.play svg{position:absolute;left:50%;top:50%;width:32px;height:37px;margin:-18px 0 0 -11px;fill:var(--ink);filter:drop-shadow(0 0 10px rgba(0,0,0,.45))}
-.play:hover svg{transform:scale(1.08)}.play[data-file] img,.own{display:block;width:100%;height:auto;aspect-ratio:var(--p);object-fit:cover;background:#000}iframe{display:block;width:100%;aspect-ratio:16/9;border:0;background:#000}
+.play:hover svg{transform:scale(1.08)}.play[data-file] img,.own{display:block;width:100%;height:auto;aspect-ratio:var(--p);object-fit:cover;background:#000}.grid a[href$="unknown-hero.html"] img{object-position:12% 50%}iframe{display:block;width:100%;aspect-ratio:16/9;border:0;background:#000}
 .show{position:relative;aspect-ratio:var(--r);background:var(--bg);cursor:pointer}.show img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:var(--bg)}
 .show video{display:block;width:100%;height:100%}.show .over{opacity:0}.show .over.in{opacity:1;transition:opacity 1.1s ease}
 .show button{position:absolute;right:0;bottom:0;min-width:44px;min-height:44px;padding:0 16px;font-size:13px;text-shadow:0 0 8px rgba(0,0,0,.7);opacity:0;transition:opacity .25s}.show:hover button,.show button:focus-visible{opacity:1}@media(hover:none){.show button{opacity:.85}}
